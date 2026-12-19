@@ -1,0 +1,80 @@
+A.L.I.C.E. / v1.4
+
+node tests/run.cjs
+OK starter chain and fog
+OK forecast is pure and subtracts consumption
+OK no free output from blocked plant and zero safety stock
+OK production honors stop, level and inputs
+OK 0.1/s, sector credit, no import loop and bounded backlog
+OK requests are opt-in, respect tier, and cannot produce PT by round trip
+OK remote request and passive supplies
+OK active 6 percent event and one payout
+OK off-screen siege resolves once and cannot inflate wave count
+OK tactical wave continues through map change and save
+OK remote capture, persistent unlocks and no HQ loss
+OK foreground defeat, reload and retry
+OK armor in active, visited and new sectors
+OK upgrade costs, demolition and persistence
+OK personal barrier never reduces core damage
+OK research from T1 to T4 and all equipment
+OK legacy code + invalid saves are atomic
+OK modal inputs do not move player or change tools
+OK every menu and building card
+OK continuous movement can finish at maximum speed
+OK new game waits for the first order
+OK two-finger pinch, cancel, no stray construction
+OK wall drag and exact payment
+OK laser pierces, armor affects only autocannons
+OK six evolutions and all skill families do not produce invalid positions
+OK each shield absorbs, breaks, waits and refills at its stated rate
+OK only equipped melee weapons can activate a shield
+OK switching loadouts cannot bypass shield cooldown or grant a free heal
+OK saved 6-slot shields move into the auxiliary slot, with a legal melee pairing
+OK acid projectiles use a fixed impact point, allow dodging and survive saves
+OK critical hit disables actions during extraction, then redeploys with brief immunity
+OK V keeps the katana dash. Shield never becomes a V skill
+OK fitting room has independent previews, toggles, preset looks and a shield rehearsal
+OK wardrobe draws, equips, and restores an owned item
+OK melee damage, remote sectors and fully depleted shields
+OK both directions use their own muzzle and rear drone sockets
+OK v1.1 generated save with handheld shield converts and preserves previous data
+OK v1.0 generated save loads both sectors
+OK v1.2 eight-slot code preserves parts, appearance, charge and previous key
+OK new protective equipment research and slots stay independent
+OK hiding protection keeps HP and mitigation, includes barrier overflow
+OK wardrobe layers persist independently of owned gear and gacha
+OK skin passives affect only the intended damage or regeneration
+OK both directions keep launcher on anatomical right through walk and punch
+OK sword and rifle grips are constrained to the weapon pose
+OK recommended fits, clothing, face and zoom previews cannot alter a save
+OK v1.3 save retains the hydraulic assembly, optics, garment flags and charge
+OK frame inspection and X-ray are preview-only and never replace skin or armor
+OK launcher leaves the right socket, then the reusable fist comes home
+OK whole body layering preserves all 13 drives and six skin families
+OK hands remain attached in both views throughout the slash, walk and recoil
+51 regression checks passed.
+
+node tests/run.cjs campaign.js
+seed 42 stage 1 wave 5 HP 1000 evo 1 tech 1 surviving 19
+seed 42 stage 2 wave 6 HP 1300 evo 2 tech 2 surviving 19
+seed 42 stage 3 wave 7 HP 2000 evo 2 tech 2 surviving 23
+seed 42 stage 4 wave 8 HP 2850 evo 2 tech 2 surviving 23
+seed 611 stage 1 wave 5 HP 1000 evo 1 tech 1 surviving 19
+seed 611 stage 2 wave 6 HP 1300 evo 2 tech 2 surviving 19
+seed 611 stage 3 wave 7 HP 2000 evo 2 tech 2 surviving 23
+seed 611 stage 4 wave 8 HP 2850 evo 2 tech 2 surviving 23
+seed 918 stage 1 wave 5 HP 1000 evo 1 tech 1 surviving 19
+seed 918 stage 2 wave 6 HP 1300 evo 2 tech 2 surviving 19
+seed 918 stage 3 wave 7 HP 2000 evo 2 tech 2 surviving 23
+seed 918 stage 4 wave 8 HP 2850 evo 2 tech 2 surviving 23
+
+node tests/render.cjs
+Embedded WebP assets decoded: 223
+144 fitting room frames across 3 viewport sizes
+720 head/frame/weapon/facing renders passed
+5 bodies, 30 frame and 60 leg swaps, 125 helmet/sensor views, mount uniqueness, 9 wardrobe combinations and visibility overrides passed.
+All 12 skin/frame fits passed. Waist scanlines: 1140 minimum edge clearance in torso units: 5
+Side-by-side and transparent body previews tested: 36 pairs.
+Torso/hip overlap: 1287 static, walking and striking poses. Minimum opaque overlap: 545 px at model scale.
+Full-body, waist and leg inspection views: 36
+World and combat smoke test passed.
