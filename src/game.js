@@ -496,7 +496,7 @@ const GACHA_POOL = COSMETICS.filter(c => !c.free);
 
 // Art assets
 const ART = {};
-const ART_NAMES = ["a_nebula","a_petal","a_spark","a_wings","asm","backFist1","backFist11","backFist2","backGun3","backGun4","backGun5","bicep1","bicep2","bicep3","bicep4","bicep5","bicep6","boost","box","bug0","bug1","bug2","bug3","bush","cap1","cap2","cap3","chip","clean","coal","copper","cu","d1","d2","d3","d4","d5","d6","d7","d8","d9","data","db1","db2","db3","db4","db5","db6","db7","db8","db9","depot","dermis1","dermis2","dermis3","dermis4","dermis5","dermis6","df1","df2","df3","df7","drive0","drive1","drive10","drive11","drive12","drive2","drive3","drive4","drive5","drive6","drive7","drive8","drive9","du1","du2","du3","du4","du5","du6","du7","du8","du9","face1","face2","face3","face4","face5","factory1","factory2","factory3","factory4","factory5","fe","fiber","fist1","fist2","fist3","fist4","fist5","fore1","fore2","fore3","fore4","fore5","forge","frame1","frame2","frame3","frame4","frame5","frame6","gear","glove1","glove2","glove3","glove4","glove5","glove6","grip1","grip2","grip3","gun3","gun4","gun5","h_cat","h_halo","h_ribbon","h_valk","heart","hold1","hold2","hold3","hub","inHand","iron","land","laser_head","leg1","leg10","leg11","leg12","leg2","leg3","leg4","leg5","leg6","leg7","leg8","leg9","lid1","lid2","lid3","lid4","lining1","lining2","lining3","lining4","lining5","lining6","linkFore","lower1","lower2","lower3","lower4","lower5","mine","mp_dr","mp_e0","mp_e1","mp_e2","mp_e3","mp_e4","mp_s1","mp_t2","neckband","nest","outHand","pack1","pack2","pack3","pack4","pack5","palm1","palm2","palm3","palm4","palm5","plant","quartz","relay","rock","rocket1","rocket11","rocket2","s_crimson","s_galaxy","s_none","s_sakura","sc11","sc12","sc13","sheath1","sheath2","sheath3","sheath4","sheath5","sheath6","shell1","shell2","shell3","shell4","sleeve1","sleeve2","sleeve3","sleeve4","sleeve5","sleeve6","tin0","tin1","tin2","tin3","toxic","truck","turret","turret_base","turret_head","upper1","upper2","upper3","upper4","upper5","vein_coal","vein_cu","vein_fe","vein_quartz","w10","w6","w7","w8","w9","wall","wall_v","wh_b2","wh_b3","wh_b4","wh_cap1","wh_cap2","wh_cap3","wh_cat","wh_h1","wh_h2","wh_h3","wh_h4","wh_p4","wh_pony","wreck"];
+const ART_NAMES = ["a_nebula","a_petal","a_spark","a_wings","asm","backFist1","backFist11","backFist2","backGun3","backGun4","backGun5","bicep1","bicep2","bicep3","bicep4","bicep5","bicep6","boost","box","bug0","bug1","bug2","bug3","bush","cap1","cap2","cap3","chip","clean","coal","copper","cu","d1","d2","d3","d4","d5","d6","d7","d8","d9","data","db1","db2","db3","db4","db5","db6","db7","db8","db9","depot","dermis1","dermis2","dermis3","dermis4","dermis5","dermis6","df1","df2","df3","df7","drive0","drive1","drive10","drive11","drive12","drive2","drive3","drive4","drive5","drive6","drive7","drive8","drive9","du1","du2","du3","du4","du5","du6","du7","du8","du9","face1","face2","face3","face4","face5","factory1","factory2","factory3","factory4","factory5","fe","fiber","fist1","fist2","fist3","fist4","fist5","fore1","fore2","fore3","fore4","fore5","forge","frame1","frame2","frame3","frame4","frame5","frame6","gear","glove1","glove2","glove3","glove4","glove5","glove6","grip1","grip2","grip3","gun3","gun4","gun5","h_cat","h_halo","h_ribbon","h_valk","heart","hold1","hold2","hold3","hub","inHand","iron","land","laser_head","leg1","leg10","leg11","leg12","leg2","leg3","leg4","leg5","leg6","leg7","leg8","leg9","lid1","lid2","lid3","lid4","lining1","lining2","lining3","lining4","lining5","lining6","linkFore","lower1","lower2","lower3","lower4","lower5","mine","mp_dr","mp_e0","mp_e1","mp_e2","mp_e3","mp_e4","mp_s1","mp_t2","neckband","nest","outHand","pack1","pack2","pack3","pack4","pack5","palm1","palm2","palm3","palm4","palm5","plant","quartz","relay","rock","rocket1","rocket11","rocket2","s_crimson","s_galaxy","s_none","s_sakura","sc11","sc12","sc13","sheath1","sheath2","sheath3","sheath4","sheath5","sheath6","shell1","shell2","shell3","shell4","sleeve1","sleeve2","sleeve3","sleeve4","sleeve5","sleeve6","tin0","tin1","tin2","tin3","toxic","truck","turret","turret_base","turret_head","upper1","upper2","upper3","upper4","upper5","vein_coal","vein_cu","vein_fe","vein_quartz","w10","w6","w7","w8","w9","wall","wall_v","wh_b2","wh_b3","wh_b4","wh_cap1","wh_cap2","wh_cap3","wh_cat","wh_h1","wh_h2","wh_h3","wh_h4","wh_p4","wh_pony","wh_ribbon","wh_valk","wreck"];
 
 // Game State
 let G = null, W = 0, H = 0, U = 54, ratio = 1, cam = { x: HMID, y: HMID, z: 1 };
@@ -1484,9 +1484,10 @@ function drawGlow(c, x, y, r, col) {
 
 // Pose coordinates originate at the neck. Shoulder names are anatomical.
 // Facing changes which elbow is in front. The launcher is always on the right.
-const headTop=[0,-148,-139,-143,-142,-158];
+const headTop=[0,-133,-125,-128,-127,-141];
+const rawHeadTop=[0,-148,-139,-143,-142,-158];
 const crownX=[0,-3,-8,-14,-8,4];
-const pilotSize=stage=>1.16+stage*.049;
+const pilotSize=stage=>1.31+stage*.055;
 const muzzleProfiles={
   // width, trigger wrist (x,y), support palm (x,y), muzzle center, height/width
   3:[250,.194,.743,.659,.69,.461,195/403],
@@ -1511,7 +1512,7 @@ const reverseGuns={
   4:[250,.161,.874,.549,.910,.438,201/438],
   5:[256,.174,.880,.543,.915,.462,196/438]
 };
-function reachArm(j,wrist,mode,pole=1,upper=53,fore=55){
+function reachArm(j,wrist,mode,pole=1,upper=60,fore=62){
   const dx=wrist.x-j.x,dy=wrist.y-j.y,d=Math.max(.001,Math.hypot(dx,dy));
   // Two-link elbow. Fold toward the selected pole, preserving both contact points.
   const along=clamp((d*d+upper*upper-fore*fore)/(2*d),0,d);
@@ -1522,60 +1523,59 @@ function reachArm(j,wrist,mode,pole=1,upper=53,fore=55){
 function getPose(stage,gear,mv={}){
   const arm=gear[1],attack=clamp(mv.attack||0,0,1),face=mv.face<0?-1:1;
   const dir=mv.ang||0,phase=mv.phase||0,moving=!!mv.moving,walk=moving?Math.sin(phase):0;
-  const swing=Math.sin(Math.PI*Math.pow(attack,1.36)),sole=stage<=2?292:305,height=sole-headTop[stage];
+  const swing=Math.sin(Math.PI*Math.pow(attack,1.36)),sole=stage<=2?364:388,height=sole-headTop[stage];
   const aim=Math.atan2(Math.sin(dir),Math.abs(Math.cos(dir))),rightNear=face===1;
   const gun=(rightNear?muzzleProfiles:reverseGuns)[arm];
   const stride=moving&&gear[3]!==10,step=stride?walk:0;
   const shift=step*2.5;
   const bob=stride?1.7*Math.cos(2*phase):0;
   const lean=(gun?0:swing*.072)+step*.026+(mv.mine||0);
-  const near={x:-44,y:36,side:-1},far={x:46,y:34,side:1};
+  const near={x:-35,y:33,side:-1},far={x:37,y:31,side:1};
   const right=rightNear?near:far,left=rightNear?far:near;
   right.hand='R';left.hand='L';
   for(const j of [near,far]){
     const s=j.side,pump=-step*s;
-    j.elbow={x:s*68-4+pump*7,y:84-2*Math.abs(pump)};
-    j.wrist={x:s*77+pump*16,y:131-8*Math.abs(pump)};
+    j.elbow={x:s*50-3+pump*7,y:95-2*Math.abs(pump)};
+    j.wrist={x:s*56+pump*15,y:158-8*Math.abs(pump)};
     j.mode='rest';
   }
-  let tilt=0,tip={x:0,y:90},anchor,span=0;
+  let tilt=0,tip={x:0,y:96},anchor,span=0;
   if(gun){
     const [w,tx,ty,px,py,my,ar]=gun;
     tilt=attack?clamp(aim,-.52,.46)-.05*swing:-.063+step*.016;
-    anchor={x:(rightNear?2-attack*6:-23+attack*15)+Math.abs(tilt)*5,y:(rightNear?88:100)+step*2-tilt*39};
+    anchor={x:(rightNear?2-attack*6:-21+attack*15)+Math.abs(tilt)*5,y:(rightNear?92:103)+step*2-tilt*39};
     const rest=offset(anchor,(px-tx)*w,(py-ty)*w*ar+(rightNear?6:0),tilt);
-    reachArm(right,anchor,'trigger',rightNear?1:-1,54,57);
-    reachArm(left,rest,'support',1,55,59);
-    if(!rightNear)left.elbow={x:1+20*attack,y:102+12*tilt+step*2};
+    reachArm(right,anchor,'trigger',rightNear?1:-1,61,64);
+    reachArm(left,rest,'support',1,62,65);
+    if(!rightNear)left.elbow={x:2+20*attack,y:106+12*tilt+step*2};
     tip=offset(anchor,(.992-tx)*w,(my-ty)*w*ar,tilt);
   }else if(isBlade(arm)){
-    // Anatomical right regardless of facing. Natural ulnar-deviated grip keeps
-    // the wrist collinear with the forearm across guard, stride and slash.
+    // Anatomical right regardless of facing. Shoulder remains pinned to the socket
+    // so long-sleeve jackets and cardigans never detach or expose armholes.
     tilt=(rightNear?-.76:-.88)+.035*step+1.02*swing-.08*attack;
-    const wrist={x:(rightNear?43:114)+(rightNear?13:17)*swing+step*2.5,
-      y:(rightNear?61:59)+21*swing-4*attack+step*2.5};
-    if(rightNear)right.x+=4+6*swing;
-    reachArm(right,wrist,'katana',1,54,56);
+    const wrist={x:(rightNear?43:108)+(rightNear?15:18)*swing+step*2.5,
+      y:(rightNear?66:63)+21*swing-4*attack+step*2.5};
+    reachArm(right,wrist,'katana',1,60,62);
     anchor=offset(wrist,19.5,-5,tilt+Math.PI/2);
-    left.wrist.x=left.side*(78+6*swing)+step*7;
-    left.wrist.y=126-15*swing;
+    left.wrist.x=left.side*(58+6*swing)+step*7;
+    left.wrist.y=152-15*swing;
     tip=offset(anchor,(arm===10?179:168)+33,0,tilt);
   }else if(arm===1||arm===2||arm===11){
     span=arm===11?92:arm===2?118:114;
     const extend=mv.rocket?1:swing;
     tilt=attack||mv.rocket?clamp(aim,-.47,.55):-.195+step*.036;
-    const origin={x:(rightNear?-20:104)+(rightNear?73:39)*extend,
-      y:(rightNear?88:74)-(rightNear?34:24)*extend+step*3};
+    const origin={x:(rightNear?-18:96)+(rightNear?70:39)*extend,
+      y:(rightNear?90:75)-(rightNear?34:24)*extend+step*3};
     if(rightNear){
       // In guard the massive glove rests on a folded elbow, not the waist.
       right.mode='launcher';right.wrist=origin;
-      right.elbow={x:-73+73*extend,y:79-14*extend};
-    }else reachArm(right,origin,'launcher',1,49,54);
+      right.elbow={x:-60+62*extend,y:84-15*extend};
+    }else reachArm(right,origin,'launcher',1,56,60);
     anchor=right.wrist;
-    left.elbow={x:left.side*73,y:78};left.wrist={x:left.side*94,y:115-22*swing};
+    left.elbow={x:left.side*55,y:88};left.wrist={x:left.side*70,y:136-22*swing};
     tip=offset(origin,span*.29,0,tilt);
   }else if(attack){
-    reachArm(right,{x:(rightNear?-36:80)+(rightNear?88:65)*swing,y:105-49*swing},'jab',1);
+    reachArm(right,{x:(rightNear?-32:76)+(rightNear?86:64)*swing,y:108-49*swing},'jab',1,60,62);
   }
   // World/projectile effects use the very same pivot as the avatar renderer.
   const worldTip=offset({x:shift,y:PELVIS+bob},tip.x,tip.y-PELVIS,lean);
@@ -1592,9 +1592,9 @@ function pilotMuzzle(h,ang){
 
 
 function drawHelmetDetail(c,stage,id,t){
-  const cx=crownX[stage],top=headTop[stage]+(stage>=5?23:0);
+  const cx=crownX[stage],top=rawHeadTop[stage]+(stage>=5?23:0);
   if(id==='h_cat')item(c,id,cx-5,top-46,stage===1?212:198,.5,0,-.016);
-  if(id==='h_halo')item(c,id,cx-9,headTop[stage]-34+5*Math.sin(t*2.8),145,.5,.61,-.03);
+  if(id==='h_halo')item(c,id,cx-9,rawHeadTop[stage]-34+5*Math.sin(t*2.8),145,.5,.61,-.03);
   if(id==='h_valk')item(c,id,cx+16,top+39,stage===1?228:198,.5,.68,.014);
   if(id==='h_ribbon')item(c,id,cx-62,top+22,88,.5,.49,-.26);
 }
@@ -1602,8 +1602,8 @@ function drawBack(c,cos,t,walk){
   let id=cos.aura;
   if(id&&id!=='a_none'){
     const m=ART[id];if(!m?.width)return;
-    const w=id==='a_spark'?500:id==='a_wings'?498:468, h=w*m.height/m.width*.71;
-    c.save();c.translate(-27,69+Math.sin(t*2)*3);
+    const w=id==='a_spark'?476:id==='a_wings'?474:448, h=w*m.height/m.width*.71;
+    c.save();c.translate(-24,69+Math.sin(t*2)*3);
     for(let side of [-1,1]){
       c.save();c.rotate(side*(-.06+.055*Math.sin(t*2.85)+walk*.035));
       c.drawImage(m,side<0?0:m.width/2,0,m.width/2,m.height,side<0?-w/2:0,-h*(id==='a_petal'?.47:.36),w/2,h);
@@ -1613,14 +1613,15 @@ function drawBack(c,cos,t,walk){
   }
 }
 function drawCloth(c,id,t,walk){
-  c.save();c.translate(-48,16);c.rotate(.16+.055*Math.sin(t*3)+.07*walk);
-  c.scale(1,.76);item(c,id||'s_none',0,0,id==='s_none'?169:195,.95,.1);c.restore();
+  c.save();c.translate(-39,15);c.rotate(.16+.055*Math.sin(t*3)+.07*walk);
+  c.scale(1,.76);item(c,id||'s_none',0,0,id==='s_none'?162:186,.95,.1);c.restore();
 }
 // Palette operations are cached at sprite resolution. The visor is never
 // painted over the eyelids. Only the two lens/iris masks change on upgrade.
 const eyesXY=[null,[216,138,262,139],[211,134,255,136],[204,133,239,135],[204,130,243,133],[207,133,244,135]];
+const HEAD_EYES={wh_b4:[221.5,186.1,260.2,185.9],wh_h4:[214.6,189.9,249.1,192],wh_p4:[214.2,188.2,248.1,190.8]};
 const lensRGB=[[24,225,251],[34,245,245],[140,251,55],[255,170,23],[189,92,255]];
-const WORN_HATS={cap1:'wh_cap1',cap2:'wh_cap2',cap3:'wh_cap3',h_cat:'wh_cat'};
+const WORN_HATS={cap1:'wh_cap1',cap2:'wh_cap2',cap3:'wh_cap3',h_cat:'wh_cat',h_valk:'wh_valk',h_ribbon:'wh_ribbon'};
 function wornHeadId(stage,sh,hatId){
   if(sh){
     if(stage<3)return sh===1?'face1':'wh_b'+sh;
@@ -1638,7 +1639,7 @@ function faceSurface(stage,eye,skin,headId='face'+stage){
   if(faces13.has(key))return faces13.get(key);
   const isWorn=headId.startsWith('wh_'),ox=isWorn?8:0,oy=isWorn?51:0;
   const refStage=isWorn?(stage<3?2:4):(headId==='face1'?1:headId==='face2'?2:stage);
-  const rawEyes=eyesXY[refStage],eyes=[rawEyes[0]+ox,rawEyes[1]+oy,rawEyes[2]+ox,rawEyes[3]+oy];
+  const rawEyes=eyesXY[refStage],eyes=HEAD_EYES[headId]||[rawEyes[0]+ox,rawEyes[1]+oy,rawEyes[2]+ox,rawEyes[3]+oy];
   const out=document.createElement('canvas');out.width=base.width;out.height=base.height;
   const c=out.getContext('2d');c.drawImage(base,0,0);
   const box=c.getImageData(0,0,out.width,out.height),p=box.data,bot=stage<3;
@@ -1661,7 +1662,7 @@ function faceSurface(stage,eye,skin,headId='face'+stage){
         p[o+i]=col[i]*brightness*(1-white)+255*white;
       }
     }else if(!bot&&skin&&r>g+7&&g>b+5&&r>140&&x>=177+ox&&x<=263+ox){
-      const tones=[[1,1,1],[.77,.85,.96],[.87,.94,1.05],[.95,1,1.07],[1,.995,.98],[1,.94,.9],[1,1.01,1.025]][skin];
+      const tones=[[1,1,1],[.95,.97,1],[.96,.98,1.01],[.98,1,1.02],[1,.995,.99],[1,1,1],[1,1,1]][skin];
       for(let i=0;i<3;i++)p[o+i]*=tones[i];
     }
   }
@@ -1700,6 +1701,7 @@ function drawVisor(c,stage,gear,cos,t){
   const im=faceSurface(stage,eye,gear[4]||0,headId);
   const refStage=isWorn?(stage<3?2:4):(headId==='face1'?1:headId==='face2'?2:stage);
   const [xa,ya,xb,yb]=eyesXY[refStage],top=Math.min(ya,yb)-171;
+  const he=HEAD_EYES[headId];
   if(stage===5&&isWorn&&headId!=='wh_p4'&&ART.wh_pony?.width){
     c.drawImage(ART.wh_pony,-216,-222);
   }
@@ -1707,8 +1709,9 @@ function drawVisor(c,stage,gear,cos,t){
     c.drawImage(im,isWorn?-216:-208,isWorn?-222:-171);
   }
   const color=lensRGB[eye];
-  if(stage<=2)for(const [x,y] of eye?[[xa,ya],[xb,yb]]:[[xa,ya]]){
-    drawGlow(c,x-208,y-171,21,'rgba('+color.join(',')+',.46)');
+  if(stage<=2){
+    const pts=he?(eye?[[he[0]-216,he[1]-222],[he[2]-216,he[3]-222]]:[[he[0]-216,he[1]-222]]):(eye?[[xa-208,ya-171],[xb-208,yb-171]]:[[xa-208,ya-171]]);
+    for(const [gx,gy] of pts)drawGlow(c,gx,gy,20,'rgba('+color.join(',')+',.46)');
   }
   if(!sh&&!isWorn){
     if(id==='cap1')panel(c,id,crownX[2]-4,top-118,182,108);
@@ -1719,7 +1722,7 @@ function drawVisor(c,stage,gear,cos,t){
   // Option 1: Tier-1 ballistic scope projects an optical HUD monocle over the primary eye;
   // higher-tier fire-control modules operate internally and deploy escort drones externally.
   if(gear[0]===1){
-    drawBallisticScope(c,xa-208,ya-171);
+    drawBallisticScope(c,he?he[0]-216:xa-208,he?he[1]-222:ya-171);
   }
 }
 function joint(c,x,y,r,col='#8b97ac'){
@@ -1729,14 +1732,16 @@ function joint(c,x,y,r,col='#8b97ac'){
 }
 // Anchor the two painted socket centers, not the image corners. Only the
 // distance between joints is foreshortened, the limb gauge is independent.
-function joinPiece(c,im,a,b,width,u0,v0,u1,v1,mirror=false){
+function joinPiece(c,im,a,b,width,u0,v0,u1,v1,mirror=false,cropTop=0){
   if(!im?.width)return;
   const d=Math.hypot(b.x-a.x,b.y-a.y),w=mirror?-width:width,dx=(u1-u0)*w;
   const h=Math.sqrt(Math.max(1,d*d-dx*dx))/(v1-v0);
   c.save();c.translate(a.x,a.y);
   c.rotate(Math.atan2(b.y-a.y,b.x-a.x)-Math.atan2((v1-v0)*h,dx));
   if(mirror)c.scale(-1,1);
-  c.drawImage(im,-u0*width,-v0*h,width,h);c.restore();
+  if(cropTop>0)c.drawImage(im,0,im.height*cropTop,im.width,im.height*(1-cropTop),-u0*width,(cropTop-v0)*h,width,h*(1-cropTop));
+  else c.drawImage(im,-u0*width,-v0*h,width,h);
+  c.restore();
 }
 const frameColors=['#9d9393','#cb8e5a','#efaf43','#76cfe0','#e2f8ff','#ee735e','#ac89ff'];
 const LONG_DRESS=new Set(['d1','d2','d3','d7']);
@@ -1744,16 +1749,17 @@ function sleeveMount(c,j,g,stage,layer){
   const {skin,shell,dress}=layer,near=j.side<0,frame=g[7],e=j.elbow;
   if(dress&&LONG_DRESS.has(dress)){
     const n=+dress.slice(1);
-    joinPiece(c,ART['du'+n],j,e,near?46:43,.50,.18,.50,.90,!near);
+    joinPiece(c,ART['du'+n],j,e,near?37:34,.50,.23,.50,.87,!near);
     return;
   }
   const arm=shell?[0,1,2,3,2][shell]:frame?[0,3,1,2,4,3,5][frame]:stage;
-  const w=frame===5?49:frame===3?41:45;
+  const w=frame===5?39:frame===3?33:36,puffCrop=dress?.48:0;
   if(skin&&!shell){
-    joinPiece(c,ART['bicep'+skin],j,e,near?39:36,.56,.24,.317,.895,!near);
+    if(skin>=5)joinPiece(c,ART['bicep'+skin],j,e,near?39:36,.55,.20,.40,.90,!near,puffCrop);
+    else joinPiece(c,ART['bicep'+skin],j,e,near?29:26,.56,.24,.317,.895,!near,puffCrop);
   }else{
     const part=finishPart('upper'+arm,shell);
-    joinPiece(c,part,j,e,shell?(near?54:49):w,.55,.247,.28,.88,!near);
+    joinPiece(c,part,j,e,shell?(near?42:38):w,.55,.247,.28,.88,!near,puffCrop);
   }
 }
 function lowerArm(c,j,g,stage,layer){
@@ -1763,12 +1769,14 @@ function lowerArm(c,j,g,stage,layer){
   const longSleeve=dress&&LONG_DRESS.has(dress);
   if(!longSleeve){
     if(shell){
-      joinPiece(c,finishPart('fore'+arm,shell),e,b,near?34:32,.49,.15,.51,.91,!near);
+      joinPiece(c,finishPart('fore'+arm,shell),e,b,near?27:25,.49,.15,.51,.91,!near);
+    }else if(skin>=5){
+      joinPiece(c,ART['sleeve'+skin],e,b,near?32:29,.42,.12,.64,.91,!near);
     }else if(skin){
-      joinPiece(c,ART['sleeve'+skin],e,b,near?28:26,.5,.086,.51,.928,!near);
+      joinPiece(c,ART['sleeve'+skin],e,b,near?21.5:19.5,.5,.086,.51,.928,!near);
     }else{
-      joinPiece(c,ART.linkFore,e,b,frame===5?26:21,.44,.128,.537,.94,!near);
-      joint(c,e.x,e.y,7.3,frameColors[frame]);
+      joinPiece(c,ART.linkFore,e,b,frame===5?21:17.5,.44,.128,.537,.94,!near);
+      joint(c,e.x,e.y,6.2,frameColors[frame]);
     }
   }
   if(j.mode==='rest'){
@@ -1777,33 +1785,37 @@ function lowerArm(c,j,g,stage,layer){
     c.save();c.translate(b.x,b.y);
     const size=near?1:.94;
     c.scale(size,size);
-    if(!shell&&skin){
+    if(!shell&&skin>=5){
+      c.rotate(direction*.65+(near?.14:.10));
+      const m=ART[(near?'glove':'lining')+skin];
+      if(m)c.drawImage(m,-11.2,-3.5,27,34);
+    }else if(!shell&&skin){
       c.rotate(direction*.65-(near?.32:.265));
       const m=ART[(near?'glove':'lining')+skin];
-      if(m)c.drawImage(m,near?-21:-18.4,-5,31,40);
+      if(m)c.drawImage(m,near?-17:-15,-4,26,35);
     }else{
       c.rotate(direction*.67+(near?-.10:-.19));
       const m=finishPart(near?'outHand':'inHand',shell);
-      if(m)c.drawImage(m,-15,-7,32,45);
+      if(m)c.drawImage(m,-12.5,-6,27,39);
     }
     c.restore();
   }else if(j.mode==='jab'){
-    item(c,'fist'+stage,b.x,b.y,42,.34,.48,-.11);
+    item(c,'fist'+stage,b.x,b.y,36,.34,.48,-.11);
   }
   if(longSleeve){
     const n=+dress.slice(1);
-    joinPiece(c,ART['df'+n],e,b,near?36:33,.50,.12,.50,.94,!near);
+    joinPiece(c,ART['df'+n],e,b,near?29:27,.50,.15,.50,.94,!near);
   }else if(dress){
     // Short puff sleeves rotate with the upper arm and wrap cleanly over the emerging bicep.
     const n=+dress.slice(1);
-    const cuff={x:j.x+(e.x-j.x)*.76,y:j.y+(e.y-j.y)*.76};
-    joinPiece(c,ART['du'+n],j,cuff,near?48:44,.50,.18,.50,.92,!near);
+    const cuff={x:j.x+(e.x-j.x)*.74,y:j.y+(e.y-j.y)*.74};
+    joinPiece(c,ART['du'+n],j,cuff,near?41:38,.50,.24,.50,.92,!near);
   }
 }
 
 // A common pelvis datum connects every upper/lower combination, including
 // concealed armor, without switching the player's actual equipped drive.
-const PELVIS=108;
+const PELVIS=116;
 function bodyLayers(gear,cos={}){
   const shell=cos.hideArmor?0:(gear[8]||0);
   const skin=gear[4]||0,drive=gear[3]||0;
@@ -1811,7 +1823,7 @@ function bodyLayers(gear,cos={}){
   const legs=shell?'lower'+shell:skin?'sheath'+skin:'drive'+drive;
   return {shell,skin,drive,dress,legs};
 }
-const driveWidths=[120,123,126,121,121,117,120,125,131,122,124,128,125];
+const driveWidths=[98,100,103,99,99,96,98,102,107,100,101,105,102];
 const shellTrim=[[0,0,0],[255,177,42],[106,238,240],[241,75,59],[178,129,251]];
 const surfaceCache=new Map();
 // Dedicated torso and lower-armor suit sets keep their authored palette intact;
@@ -1848,16 +1860,16 @@ function legSpec(stage,layer){
   const {shell,skin,drive:n,legs:id}=layer,rig=stage<3?1:.96;
   const track=!shell&&!skin&&n===10;
   if(shell){
-    const w=172*rig;
+    const w=134*rig;
     return {id,w,x:-1-w*.50,y:PELVIS-16,
-      hip:.25,knee:.53,ankle:.81,split:.50,track:false,kind:3};
+      hip:.23,knee:.53,ankle:.84,split:.50,track:false,kind:3};
   }
   if(skin){
-    const w=145*rig;
-    return {id,w,x:-w*.50,y:PELVIS-13,hip:.26,knee:.49,ankle:.84,split:.505,track:false,kind:1};
+    const w=116*rig;
+    return {id,w,x:-w*.50,y:PELVIS-18,hip:.24,knee:.52,ankle:.86,split:.505,track:false,kind:1};
   }
   const bRig=stage<3?1:.97,w=driveWidths[n]*bRig;
-  return {id,w,x:4-w*(n?.524:.5),y:PELVIS-(n?19:24),hip:n?.177:.208,knee:.523,
+  return {id,w,x:3-w*(n?.524:.5),y:PELVIS-(n?19:24),hip:n?.177:.208,knee:.523,
     ankle:n?.868:.846,split:.51,track,kind:0};
 }
 // Pose the legs in three pieces around hip, knee and ankle. Both feet have a
@@ -1910,11 +1922,11 @@ function lowerRig(c,stage,p,layer){
 }
 
 
-// Inboard cylinders. Coordinates are relative to the 131 x 123 skin panel.
+// Inboard cylinders. Coordinates are relative to the 106 x 130 skin panel.
 // The lower ram has the moving sleeve near the belt, the load absorber higher up.
 const ramMounts={
-  2:{width:116,dx:1,y:85,travel:23,reach:2.9,radius:6.4,rails:[3.8,21.5],toe:.024},
-  5:{width:116,dx:2,y:75,travel:28,reach:4.5,radius:7.9,rails:[0.7,21.3],toe:.116}
+  2:{width:76,dx:2,y:82,travel:21,reach:3.0,radius:5.2,rails:[2.6,15.5],toe:.024},
+  5:{width:76,dx:3,y:73,travel:25,reach:4.2,radius:6.2,rails:[0.5,15.5],toe:.11}
 };
 const skinFits=new Map();
 function fittedSurface(frame,skin){
@@ -1931,16 +1943,16 @@ function fittedSurface(frame,skin){
   const softness=[0,.76,.83,1,.96,1.08,1.02][skin];
   const bell=d=>Math.exp(-d*d);
   for(let y=0;y<h;y++){
-    const v=(y+.5)*123/h,along=(v-m.y)/m.travel;
+    const v=(y+.5)*130/h,along=(v-m.y)/m.travel;
     if(Math.abs(along)>=1)continue;
     const force=(.5+.5*Math.cos(along*Math.PI))*softness;
-    const center=w*.50,expand=m.reach*force*w/131;
+    const center=w*.50,expand=m.reach*force*w/106;
     for(let x=1;x<w-1;x++){
       const i=(y*w+x)*4,dx=x-center;
       const sx=x-Math.sign(dx)*expand*clamp(Math.abs(dx)/(w*.23),0,1);
       const k=4*(w*y+Math.floor(sx)),f=sx-Math.floor(sx);
       if(!orig[k+3]&&!orig[k+7]){rgba[i+3]=0;continue;}
-      const u=(x+.5)*131/w-65.5;
+      const u=(x+.5)*106/w-53;
       let contrast=0;
       for(let r=0;r<2;r++){
         const axis=m.rails[r]+(1-2*r)*m.toe*(v-m.y);
@@ -1957,39 +1969,82 @@ function fittedSurface(frame,skin){
   return body;
 }
 
+function drawNeckColumn(c,stage,skin,shell,dress,rig){
+  c.save();
+  if(stage<3){
+    // Sleek articulated mechanical neck cylinder for MK.01/02 robot frames
+    const g=c.createLinearGradient(-13*rig,0,11*rig,0);
+    g.addColorStop(0,'#242b37');g.addColorStop(.45,'#5d6b80');g.addColorStop(1,'#1b2029');
+    c.fillStyle=g;c.strokeStyle='#14161f';c.lineWidth=2.3;
+    c.beginPath();
+    c.moveTo(-12*rig,-8);c.lineTo(-15*rig,22);c.lineTo(13*rig,22);c.lineTo(10*rig,-8);c.closePath();
+    c.fill();c.stroke();
+    c.strokeStyle='rgba(17,20,28,0.65)';c.lineWidth=1.4;
+    for(const ny of [2,8]){c.beginPath();c.moveTo(-12.5*rig,ny);c.lineTo(10.5*rig,ny);c.stroke();}
+  }else if(dress||skin>=5&&!shell){
+    // Lifelike warm human neck & collarbone seated naturally inside open shirt/dress collars
+    const g=c.createLinearGradient(0,-4,0,24);
+    g.addColorStop(0,'#c6876b');g.addColorStop(.38,'#ebbaa0');g.addColorStop(1,'#f5cbb3');
+    c.fillStyle=g;c.strokeStyle='#1b1622';c.lineWidth=2.3;
+    c.beginPath();
+    c.moveTo(-12.5*rig,-8);
+    c.quadraticCurveTo(-11.5*rig,6,-23*rig,26);
+    c.lineTo(21*rig,26);
+    c.quadraticCurveTo(9.5*rig,8,9*rig,-8);
+    c.closePath();
+    c.fill();c.stroke();
+    c.strokeStyle='rgba(173,108,82,0.42)';c.lineWidth=1.3;
+    c.beginPath();c.moveTo(-3*rig,6);c.quadraticCurveTo(1*rig,15,6*rig,19);c.stroke();
+  }else{
+    // Humanoid head over tactical suit/frame: warm upper throat seated into a dark tech neck-gasket
+    const gSeal=c.createLinearGradient(-14*rig,0,12*rig,0);
+    gSeal.addColorStop(0,'#232936');gSeal.addColorStop(.48,'#4a556a');gSeal.addColorStop(1,'#181c26');
+    c.fillStyle=gSeal;c.strokeStyle='#14161e';c.lineWidth=2.2;
+    c.beginPath();
+    c.moveTo(-12.5*rig,2);c.lineTo(-16*rig,20);c.lineTo(14*rig,20);c.lineTo(10*rig,2);c.closePath();
+    c.fill();c.stroke();
+    const gSkin=c.createLinearGradient(0,-6,0,7);
+    gSkin.addColorStop(0,'#c4866a');gSkin.addColorStop(1,'#ecc0a6');
+    c.fillStyle=gSkin;c.strokeStyle='#1b1622';c.lineWidth=2.1;
+    c.beginPath();
+    c.moveTo(-11.5*rig,-8);c.lineTo(-11.5*rig,5.5);
+    c.quadraticCurveTo(-1*rig,8.5,9*rig,5.5);
+    c.lineTo(8.8*rig,-8);c.closePath();
+    c.fill();c.stroke();
+  }
+  c.restore();
+}
+
 function drawTorso(c,stage,p,g,cos,t){
-  const frame=g[7]||0,skin=g[4]||0;
-  const {shell,dress}=bodyLayers(g,cos);
+  const frame=g[7]||0;
+  const {shell,skin,dress}=bodyLayers(g,cos);
   const rig=stage<3?1:.96;
+  drawNeckColumn(c,stage,skin,shell,dress,rig);
   if(!shell&&!dress){
     if(!skin){
       const mount=ramMounts[frame];
-      if(mount)panel(c,'frame'+frame,rig*mount.dx,-2,rig*mount.width,119);
-      else if(frame)panel(c,'frame'+frame,-2,-5,rig*130,124);
+      if(mount)panel(c,'frame'+frame,rig*mount.dx,-2,rig*mount.width,124);
+      else if(frame)panel(c,'frame'+frame,-1,-5,rig*102,128);
       else {
-        panel(c,'factory'+stage,0,-4,rig*119,127);
+        panel(c,'factory'+stage,0,-4,rig*94,130);
       }
     }else{
       const outer=fittedSurface(frame,skin);
-      if(outer?.width)c.drawImage(outer,-rig*65.5,-4,rig*131,123);
+      if(outer?.width)c.drawImage(outer,-rig*53,-4,rig*106,130);
     }
   }
-  if(shell)panel(c,'shell'+shell,-2,-6,150*rig,132);
+  if(shell)panel(c,'shell'+shell,-1,-6,122*rig,132);
   if(dress){
-    // Keep the pilot's upper neck/collarbone visible inside open garment collars.
-    c.save();c.beginPath();c.rect(-32,-6,64,46);c.clip();
-    if(skin)panel(c,'dermis'+skin,0,-4,rig*131,123);
-    else panel(c,'factory'+stage,0,-4,rig*119,127);
-    c.restore();
     const n=+dress.slice(1);
-    const width=[0,148,146,154,196,204,200,196,184,198][n]||180;
-    const h=[0,194,186,188,215,208,208,205,194,201][n]||180;
-    const dy=[0,-2,-7,-2,-3,-3,-3,-2,-2,-3][n]||-2;
-    panel(c,'db'+n,0,dy,width*rig,h);
+    const width=[0,124,130,126,162,168,164,162,152,164][n]||150;
+    const h=[0,178,180,176,222,216,218,216,184,214][n]||180;
+    const dx=[0,0,-9,0,-5,-2,-3,-2,-4,-9][n]||0;
+    const dy=[0,-6,-11,-6,-6,-6,-6,-5,-5,-6][n]||-6;
+    panel(c,'db'+n,dx*rig,dy,width*rig,h);
   }
   if(cos.scarf!=='s_off'){
     const ci=['s_none','s_crimson','s_sakura','s_galaxy'].indexOf(cos.scarf);
-    panel(c,ci>0?'sc1'+ci:'neckband',-2,-11,98*rig,54);
+    panel(c,ci>0?'sc1'+ci:'neckband',-1,-10,82*rig,46);
   }
 }
 function heldWeapon(c,p,g,stage,mv,layer={}){
@@ -2013,14 +2068,14 @@ function heldWeapon(c,p,g,stage,mv,layer={}){
     const grip=finishPart((face<0?'hold':'grip')+style,shell);
     if(grip){
       c.rotate(Math.PI/2);
-      const w=56,h=84;
+      const w=50,h=76;
       c.drawImage(grip,0,grip.height*.091,grip.width,grip.height*.909,
         -w*.69,-h*.47,w,h*.909);
     }
   }else if(!mv.rocket){
     item(c,(face<0?'backFist':'rocket')+arm,0,0,span,.21,.48);
   }else{
-    joint(c,0,0,13,'#73c5cb');drawGlow(c,0,0,16,'#74eaffca');
+    joint(c,0,0,12,'#73c5cb');drawGlow(c,0,0,15,'#74eaffca');
   }
   c.restore();
 }
@@ -2076,7 +2131,7 @@ function drawAlice(c,stage,gear,cos,sz,mv={}){
     sleeveMount(c,near,gear,stage,layer);
   }
   lowerArm(c,near,gear,stage,layer);
-  c.save();c.translate(0,3+Math.sin(t*2.5)*.86);c.rotate(walk*.013);
+  c.save();c.translate(0,3+Math.sin(t*2.5)*.76);c.scale(.88,.88);c.rotate(walk*.013);
   drawVisor(c,stage,gear,cos,t);c.restore();
   if(p.gun&&p.face>0||near.mode==='launcher'||near.mode==='katana')heldWeapon(c,p,gear,stage,mv,layer);
   c.restore();
@@ -2107,7 +2162,7 @@ function drawFieldPilot(c,h,ax,ay) {
   }
   const y=ay+U*.35,phase=anim*11.5,attack=clamp(Math.max(h.atkAnim/.22,h.pose/.28),0,1);
   const lean=Math.sin(h.mineAnim*19.6)*.08;
-  c.fillStyle='#190e1573';c.beginPath();c.ellipse(ax,y-.02*U,sz*(jump?.18:.25),sz*.066,0,0,Math.PI*2);c.fill();
+  c.fillStyle='#190e1573';c.beginPath();c.ellipse(ax,y-.02*U,sz*(jump?.18:.23),sz*.06,0,0,Math.PI*2);c.fill();
   c.save();c.translate(ax,y-jump);c.scale(h.face,1);
   if(h.invul>0)c.globalAlpha=.77+.2*Math.cos(anim*24);
   drawAlice(c,G.evo,G.gear,G.cosEq,sz,{face:h.face,moving:h.moving&&!jump,phase,ang:h.atkAng,attack,rocket:!!h.rp,mine:lean});
@@ -2122,8 +2177,8 @@ function getAlicePortrait() {
   if(key===portraitCacheKey&&portraitCacheURL)return portraitCacheURL;
   if(!ART.tin0)return '';
   let thumb=document.createElement('canvas');thumb.width=thumb.height=240;
-  let c=thumb.getContext('2d');c.translate(114,301);
-  drawAlice(c,G.evo,G.gear,G.cosEq,270,{time:0});
+  let c=thumb.getContext('2d');c.translate(114,G.evo?355:301);
+  drawAlice(c,G.evo,G.gear,G.cosEq,G.evo?326:270,{time:0});
   portraitCacheKey=key; portraitCacheURL=thumb.toDataURL('image/png');
   return portraitCacheURL;
 }
@@ -2901,10 +2956,10 @@ function drawComparison(c,w,h){
   const scope=fit.inspect;
   function drawColumn(ctx,i,gear){
     const pose=getPose(stage,gear,mv);
-    const size=scope===1?Math.min(w*.42/177,h*.625/154):scope===2?Math.min(w*.422/194,h*.626/224):Math.min(h*.644/pose.height,w*.404/311);
+    const size=scope===1?Math.min(w*.42/156,h*.625/154):scope===2?Math.min(w*.422/180,h*.626/296):Math.min(h*.644/pose.height,w*.404/311);
     ctx.save();
     ctx.beginPath();ctx.rect(w*.5*i,h*.186,w*.5,h*.69);ctx.clip();
-    const mid=scope===1?63:scope===2?198:pose.sole-pose.height*.5;
+    const mid=scope===1?61:scope===2?242:pose.sole-pose.height*.5;
     ctx.translate(w*(.25+i*.5),h*.529);ctx.scale(size*fit.face,size);ctx.translate(0,-mid);
     if(scope===1)drawTorso(ctx,stage,pose,gear,style,fit.clock);
     else if(scope===2){

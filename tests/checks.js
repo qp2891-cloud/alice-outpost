@@ -357,8 +357,8 @@ check('sword and rifle grips are constrained to the weapon pose',()=>{
    assert(p.right.x*face<0 && p.left.x*face>0);
    assert.equal(p.right,face===1?p.near:p.far);
    const wrist=offset(p.anchor,-19.5,5,p.tilt+Math.PI/2);
-   assert(dist(wrist,p.right.wrist)<.001);assert(p.anchor.x>54);assert(p.anchor.y<108);
-   assert(dist(p.right,p.right.elbow)<59 && dist(p.right.elbow,p.right.wrist)<59);
+   assert(dist(wrist,p.right.wrist)<.001);assert(p.anchor.x>54);assert(p.anchor.y<112);
+   assert(dist(p.right,p.right.elbow)<65 && dist(p.right.elbow,p.right.wrist)<65);
   }
  }
 });

@@ -67,15 +67,15 @@ const {createCanvas,Path2D,loadImage}=require('@napi-rs/canvas');
    const diff=(a,b)=>{let n=0;for(let k=0;k<a.length;k++)if(a[k]-b[k]>5||b[k]-a[k]>5)n++;return n};
    const g0=Array(10).fill(0);
    for(let e=1;e<=5;e++){
-     const boots=capture(e,g0,{},290,55),head=capture(e,g0,{},42,94);
+     const boots=capture(e,g0,{},290,55),head=capture(e,g0,{},42,76);
      for(let j=1;j<=6;j++){
        const g=[...g0];g[7]=j;
        assert.equal(diff(boots,capture(e,g,{},290,55)),0);
-       assert.equal(diff(head,capture(e,g,{},42,94)),0);
+       assert.equal(diff(head,capture(e,g,{},42,76)),0);
      }
      for(let j=1;j<=12;j++){
        const g=[...g0];g[3]=j;
-       assert.equal(diff(head,capture(e,g,{},42,94)),0);
+       assert.equal(diff(head,capture(e,g,{},42,76)),0);
        assert(diff(boots,capture(e,g,{},290,55))>90);
      }
      for(let lid=0;lid<5;lid++){
