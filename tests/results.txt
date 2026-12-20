@@ -69,12 +69,12 @@ seed 918 stage 3 wave 7 HP 2000 evo 2 tech 2 surviving 23
 seed 918 stage 4 wave 8 HP 2850 evo 2 tech 2 surviving 23
 
 node tests/render.cjs
-Embedded WebP assets decoded: 223
+Embedded WebP assets decoded: 258
 144 fitting room frames across 3 viewport sizes
 720 head/frame/weapon/facing renders passed
 5 bodies, 30 frame and 60 leg swaps, 125 helmet/sensor views, mount uniqueness, 9 wardrobe combinations and visibility overrides passed.
-All 12 skin/frame fits passed. Waist scanlines: 1140 minimum edge clearance in torso units: 5
+All 12 skin/frame fits passed. Waist scanlines: 1140 minimum edge clearance in torso units: 6.5
 Side-by-side and transparent body previews tested: 36 pairs.
-Torso/hip overlap: 1287 static, walking and striking poses. Minimum opaque overlap: 545 px at model scale.
+Torso/hip overlap: 1287 static, walking and striking poses. Minimum opaque overlap: 543 px at model scale.
 Full-body, waist and leg inspection views: 36
 World and combat smoke test passed.

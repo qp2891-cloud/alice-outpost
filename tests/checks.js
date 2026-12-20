@@ -356,7 +356,7 @@ check('sword and rifle grips are constrained to the weapon pose',()=>{
    assert.equal(p.right.mode,'katana');assert.equal(p.left.mode,'rest');
    assert(p.right.x*face<0 && p.left.x*face>0);
    assert.equal(p.right,face===1?p.near:p.far);
-   const wrist=offset(p.anchor,-32,7,p.tilt+Math.PI/2);
+   const wrist=offset(p.anchor,-19.5,5,p.tilt+Math.PI/2);
    assert(dist(wrist,p.right.wrist)<.001);assert(p.anchor.x>54);assert(p.anchor.y<108);
    assert(dist(p.right,p.right.elbow)<59 && dist(p.right.elbow,p.right.wrist)<59);
   }
@@ -407,7 +407,7 @@ check('whole body layering preserves all 13 drives and six skin families',()=>{
      const result=bodyLayers(raw,{hideArmor:hidden,dress:'d2'});
      assert.equal(result.drive,leg);assert.equal(result.skin,skin);
      if(armor&&!hidden){
-       assert.equal(result.legs,leg?'leg'+leg:'lower'+armor);
+       assert.equal(result.legs,'lower'+armor);
        assert(!result.dress);
      }else{
        assert.equal(result.legs,skin?'sheath'+skin:'drive'+leg);

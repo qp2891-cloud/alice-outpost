@@ -88,7 +88,7 @@ const {createCanvas,Path2D,loadImage}=require('@napi-rs/canvas');
        }
      }
    }
-   for(const s of [0,1,2,3,4,5,7,8,9]){
+   for(const s of [1,3,4,5,7,8,9]){
      const all=[];
      for(let j=0;j<MODS[s].length;j++){
        const g=[...g0];g[s]=j;
@@ -98,6 +98,11 @@ const {createCanvas,Path2D,loadImage}=require('@napi-rs/canvas');
        all.push(px);
      }
    }
+   // Tier-1 ballistic scope projects an eye monocle; higher fire-control tiers and reactors stay internal on the body.
+   const baseHead=capture(4,g0);
+   assert(diff(baseHead,capture(4,[1,0,0,0,0,0,0,0,0,0]))>10,'ballistic scope missing');
+   assert.equal(diff(baseHead,capture(4,[2,0,0,0,0,0,0,0,0,0])),0,'drone controller should stay internal on head');
+   assert.equal(diff(baseHead,capture(4,[0,0,3,0,0,0,0,0,0,0])),0,'reactor core should not render backpack');
    for(const k of COSMETICS)if(!['h_none','a_none','s_off','d_none'].includes(k.id))assert(ART[k.id],k.id);
    const protection=[0,0,0,3,5,2,0,6,4,3],civilian=[...protection];
    civilian[8]=civilian[9]=0;
